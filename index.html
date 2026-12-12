@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Es Teh &amp; Es Kopi Gula Aren</title>
+<meta name="claude:search" content="Kalkulator bisnis minuman dengan dua tab, es kopi gula aren dan es teh, bergaya komponen shadcn/ui. Isi biaya bahan, harga jual, komisi platform, dan target cup untuk melihat HPP, profit per cup, dan proyeksi bulanan. Ada kartu ringkasan profit besar di atas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--background:#fff;--foreground:#09090b;--card:#fff;--muted:#f4f4f5;--muted-fg:#71717a;--border:#e4e4e7;--primary:#18181b;--primary-fg:#fafafa;--ring:#a1a1aa;--pos:#059669;--neg:#dc2626;--radius:.625rem;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--background:#09090b;--foreground:#fafafa;--card:#111113;--muted:#27272a;--muted-fg:#a1a1aa;--border:#27272a;--primary:#fafafa;--primary-fg:#18181b;--ring:#71717a;--pos:#34d399;--neg:#f87171}}
+:root[data-theme="dark"]{--background:#09090b;--foreground:#fafafa;--card:#111113;--muted:#27272a;--muted-fg:#a1a1aa;--border:#27272a;--primary:#fafafa;--primary-fg:#18181b;--ring:#71717a;--pos:#34d399;--neg:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted-fg);margin:4px 0 20px}
+.tabs-list{display:inline-flex;width:100%;max-width:420px;background:var(--muted);border-radius:calc(var(--radius) - 2px);padding:3px;margin-bottom:16px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted-fg);font:500 .875rem Inter,system-ui,sans-serif;padding:6px 12px;border-radius:calc(var(--radius) - 4px);cursor:pointer}
+.tab.on{background:var(--background);color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tab:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ch{padding:20px 20px 0}
+.ct{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin:0}
+.cd{color:var(--muted-fg);font-size:.8125rem;margin:2px 0 0}
+.cc{padding:16px 20px 20px}
+.stack{display:grid;gap:16px}
+.cols{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media (min-width:760px){.cols{grid-template-columns:1fr 1fr;align-items:start}}
+.hero{background:var(--primary);color:var(--primary-fg);border-radius:calc(var(--radius) + 4px);padding:24px 20px}
+.hero .lab{font-size:.8125rem;opacity:.7}
+.hero .big{font-size:2.5rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:4px 0 2px}
+.hero .note{font-size:.8125rem;opacity:.7}
+.hero .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--primary-fg) 22%,transparent)}
+.hero .mini small{display:block;font-size:.75rem;opacity:.7}
+.hero .mini b{font-size:1rem;font-weight:600}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.field label{flex:1;font-weight:500}
+.field small{display:block;font-weight:400;color:var(--muted-fg);font-size:.75rem}
+.ig{position:relative;width:132px}
+.ig input{width:100%;height:36px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);font:inherit;text-align:right;padding:0 10px 0 34px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ig.suf input{padding:0 28px 0 10px}
+.ig i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted-fg);font-size:.8125rem}
+.ig.suf i{left:auto;right:10px}
+.sep{height:1px;background:var(--border);margin:6px 0}
+.line{display:flex;justify-content:space-between;align-items:center;padding:7px 0}
+.line span:first-child{color:var(--muted-fg)}
+.line.b span{color:var(--foreground);font-weight:600}
+.pos{color:var(--pos)!important}
+.badge{display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--border);padding:1px 10px;font-size:.75rem;font-weight:600}
+.badge.pos{border-color:color-mix(in srgb,var(--pos) 40%,transparent);background:color-mix(in srgb,var(--pos) 12%,transparent)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.8125rem}
+th{color:var(--muted-fg);font-weight:500;text-align:right;padding:8px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+.ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ct{display:flex;align-items:center;gap:8px}
+.ct .ico{color:var(--muted-fg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:calc(var(--radius) - 2px);background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center}
+.logo .ico{width:18px;height:18px}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);background:var(--background);color:var(--foreground);font:500 .8125rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.btn:hover{background:var(--muted)}
+.btn:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.btn.sq{width:36px;padding:0}
+.hero .lab{display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/></symbol>
+<symbol id="i-pkg" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+</defs></svg>
+<div class="top"><div class="brand"><div class="logo"><svg class="ico"><use href="#i-calc"/></svg></div><h1>Kalkulator Minuman</h1></div>
+<div class="acts"><button class="btn" id="reset" type="button"><svg class="ico"><use href="#i-reset"/></svg>Reset</button><button class="btn sq" id="theme" type="button" aria-label="Ganti tema terang atau gelap"><svg class="ico"><use href="#i-theme"/></svg></button></div></div>
+<p class="sub">Hitung HPP, profit per cup, dan proyeksi bulanan.</p>
+
+<div class="tabs-list" role="tablist">
+<button class="tab on" id="t-kopi" role="tab"><svg class="ico"><use href="#i-coffee"/></svg>Es Kopi Gula Aren</button>
+<button class="tab" id="t-teh" role="tab"><svg class="ico"><use href="#i-cup"/></svg>Es Teh</button>
+</div>
+
+<div class="hero">
+<div class="lab"><svg class="ico"><use href="#i-trend"/></svg>Estimasi profit per bulan</div>
+<div class="big" id="p4"></div>
+<div class="note" id="hnote"></div>
+<div class="mini">
+<div><small>Profit / cup</small><b id="h1"></b></div>
+<div><small>Profit / hari</small><b id="h2"></b></div>
+<div><small>Margin</small><b id="h3"></b></div>
+</div>
+</div>
+
+<div class="cols">
+<div class="stack">
+<div class="card"><div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-pkg"/></svg>Biaya per cup</h2><p class="cd">Isi harga bahan per cup dalam rupiah.</p></div>
+<div class="cc"><div id="items"></div><div class="sep"></div>
+<div class="line b"><span>Total HPP</span><span id="hpp"></span></div></div></div>
+
+<div class="card"><div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-tag"/></svg>Harga jual</h2></div>
+<div class="cc">
+<div class="field"><label for="jual">Harga jual</label><div class="ig"><i>Rp</i><input id="jual" type="number" inputmode="numeric"></div></div>
+
+<div class="field"><label for="dis">Diskon / promo</label><div class="ig suf"><i>%</i><input id="dis" type="number" inputmode="decimal"></div></div>
+</div></div>
+
+<div class="card"><div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-target"/></svg>Target jualan</h2></div>
+<div class="cc">
+<div class="field"><label for="pcs">Cup per hari</label><div class="ig suf"><i>cup</i><input id="pcs" type="number" inputmode="numeric"></div></div>
+<div class="field"><label for="jam">Jam jualan per hari</label><div class="ig suf"><i>jam</i><input id="jam" type="number" inputmode="numeric"></div></div>
+<div class="field"><label for="hari">Hari jualan per bulan</label><div class="ig suf"><i>hari</i><input id="hari" type="number" inputmode="numeric"></div></div>
+</div></div>
+</div>
+
+<div class="stack">
+<div class="card"><div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-receipt"/></svg>Rincian per cup</h2><p class="cd">Dari harga jual sampai profit bersih.</p></div>
+<div class="cc">
+<div class="line"><span>Harga jual</span><span id="r0"></span></div>
+<div class="line"><span>Diskon / promo</span><span id="r2"></span></div>
+<div class="line"><span>HPP</span><span id="r1"></span></div>
+<div class="sep"></div>
+<div class="line b"><span>Profit bersih</span><span class="pos" id="r4"></span></div>
+<div class="line"><span>Margin</span><span class="badge pos" id="r5"></span></div>
+<div class="line"><span>Harga jual minimal (impas)</span><span id="r6"></span></div>
+</div></div>
+
+<div class="card"><div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-trend"/></svg>Proyeksi</h2></div>
+<div class="cc">
+<div class="line"><span>Modal bahan / hari</span><span id="p1"></span></div>
+<div class="line"><span>Cup per jam</span><span id="p5"></span></div>
+<div class="line"><span>Omzet / bulan</span><span id="p3"></span></div>
+<div class="sep"></div>
+<div class="line b"><span>Profit / hari</span><span class="pos" id="p2"></span></div>
+</div></div>
+
+<div class="card"><div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-table"/></svg>Skenario cup per hari</h2></div>
+<div class="cc tw"><table><thead><tr><th>Cup</th><th>Modal</th><th>Profit/hari</th><th>Profit/bulan</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div>
+</div>
+</main>
+<script>
+var S={
+kopi:{items:[["Kopi bubuk robusta (8 gr)",240],["Krimer bubuk non-dairy (10 gr)",400],["Susu bubuk full cream (5 gr)",400],["Sirup gula aren racikan (15 ml)",300],["Cup 12 oz + tutup + sedotan",300],["Es batu kristal + gas/air (±200 gr)",350]],jual:5000,kom:0,dis:0,pcs:50,jam:16,hari:30},
+teh:{items:[["Teh tubruk (3–4 g)",200],["Gula pasir (25 g)",400],["Air matang (220 ml)",150],["Stiker label",150],["Gelas cup",250],["Es batu (isi jika ada)",0],["Sedotan / seal / plastik (isi jika ada)",0]],jual:3000,kom:0,dis:0,pcs:50,jam:16,hari:30}
+};
+var D=JSON.parse(JSON.stringify(S));var cur="kopi",F=["jual","dis","pcs","jam","hari"];
+function $(id){return document.getElementById(id)}
+function rp(n){return (n<0?"-Rp":"Rp")+Math.round(Math.abs(n)).toLocaleString("id-ID")}
+function render(){
+var s=S[cur],box=$("items");box.innerHTML="";
+s.items.forEach(function(it,i){var d=document.createElement("div");d.className="field";d.innerHTML='<label for="i'+i+'">'+it[0]+'</label><div class="ig"><i>Rp</i><input id="i'+i+'" type="number" inputmode="numeric" value="'+it[1]+'"></div>';box.appendChild(d);
+d.querySelector("input").addEventListener("input",function(e){s.items[i][1]=+e.target.value||0;calc()})});
+F.forEach(function(f){$(f).value=s[f]});
+$("t-kopi").className="tab"+(cur=="kopi"?" on":"");$("t-teh").className="tab"+(cur=="teh"?" on":"");
+calc();
+}
+function calc(){
+var s=S[cur],h=0;s.items.forEach(function(it){h+=it[1]});
+var j=s.jual,k=s.kom/100,d=s.dis/100,pot=j*(k+d),pr=j-pot-h,p=s.pcs,hr=s.hari;
+$("hpp").textContent=rp(h);
+$("r0").textContent=rp(j);$("r2").textContent="-"+rp(pot);$("r1").textContent="-"+rp(h);
+var r4=$("r4");r4.textContent=rp(pr);r4.style.color=pr<0?"var(--neg)":"";
+var mg=j?(pr/j*100):0;$("r5").textContent=mg.toFixed(1)+"%";
+$("r6").textContent=(k+d<1)?rp(h/(1-k-d)):"-";
+$("p1").textContent=rp(h*p);$("p2").textContent=rp(pr*p);$("p5").textContent=s.jam?(p/s.jam).toFixed(1):"-";$("p3").textContent=rp(j*p*hr);
+$("p4").textContent=rp(pr*p*hr);
+$("hnote").textContent=p+" cup/hari × "+hr+" hari";
+$("h1").textContent=rp(pr);$("h2").textContent=rp(pr*p);$("h3").textContent=mg.toFixed(1)+"%";
+var rows="";[10,20,30,50,100].forEach(function(n){rows+="<tr><td>"+n+"</td><td>"+rp(h*n)+"</td><td>"+rp(pr*n)+"</td><td>"+rp(pr*n*hr)+"</td></tr>"});
+$("tb").innerHTML=rows;
+}
+F.forEach(function(f){$(f).addEventListener("input",function(e){S[cur][f]=+e.target.value||0;calc()})});
+$("t-kopi").onclick=function(){cur="kopi";render()};
+$("t-teh").onclick=function(){cur="teh";render()};
+$("reset").onclick=function(){S[cur]=JSON.parse(JSON.stringify(D[cur]));render()};
+$("theme").onclick=function(){var r=document.documentElement,t=r.getAttribute("data-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";r.setAttribute("data-theme",t=="dark"?"light":"dark")};
+render();
+</script>
+</body>
+</html>
