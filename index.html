@@ -725,9 +725,9 @@ var S={
       {id:"kopi",label:"Kopi bubuk robusta (1 kg)",val:215000,div:125,unit:"cup",unitLabel:"cup",itemIdx:0},
       {id:"krimer",label:"Krimer bubuk non-dairy (1 kg)",val:40000,div:100,unit:"cup",unitLabel:"cup",itemIdx:1},
       {id:"susu",label:"Susu bubuk full cream (1 kg)",val:80000,div:200,unit:"cup",unitLabel:"cup",itemIdx:2},
-      {id:"aren",label:"Gula aren bubuk (1 kg)",val:40000,div:1000/15,hint:"÷ ~67 cup (15 gr)",unit:"cup",unitLabel:"cup",itemIdx:3}
+      {id:"aren",label:"Gula aren bubuk (1 kg)",val:40000,div:1000/15,hint:"÷ ~67 cup (15 gr)",unit:"cup",unitLabel:"cup",itemIdx:4}
     ],
-    items:[["Kopi bubuk robusta (8 gr)",1720],["Krimer bubuk non-dairy (10 gr)",400],["Susu bubuk full cream (5 gr)",400],["Gula aren bubuk (15 gr)",600],["Cup 12 oz + tutup + sedotan",300],["Es batu kristal + gas/air (±200 gr)",350]],
+    items:[["Bubuk kopi (4 g)",860],["Krimer bubuk (10 g)",1000],["Susu kental manis (SKM) (5 g)",200],["Susu cair (60 ml)",1740],["Gula aren (15 g)",525],["Cup oz (1 pcs)",500],["Air (1 porsi)",500]],
     jual:10000,kom:0,dis:0,pcs:20,jam:16,hari:30
   },
   teh:{
@@ -736,11 +736,13 @@ var S={
     activeInTotal:true,
     scenarios:[10,20,30,50,100],
     refs:[
-      {id:"teh",label:"Teh tubruk (1 kg)",val:50000,div:250,unit:"cup",unitLabel:"cup",itemIdx:0},
-      {id:"gula",label:"Gula pasir (1 kg)",val:16000,div:40,unit:"cup",unitLabel:"cup",itemIdx:1}
+      {id:"poci",label:"Teh Poci (1 pak / 10 pcs)",val:6750,div:130,hint:"2 bks/batch (÷ 130 cup)",unit:"cup",unitLabel:"cup",itemIdx:0},
+      {id:"dandang",label:"Teh Dandang Biru (1 pak / 10 pcs)",val:56000,div:260,hint:"1 bks/batch (÷ 260 cup)",unit:"cup",unitLabel:"cup",itemIdx:1},
+      {id:"tongtji",label:"Teh Tong Tji (1 pak / 5 pcs)",val:40000,div:130,hint:"1 bks/batch (÷ 130 cup)",unit:"cup",unitLabel:"cup",itemIdx:2},
+      {id:"gula",label:"Gula pasir (1 kg)",val:16000,div:1000/30,hint:"÷ ~33 cup (30 gr)",unit:"cup",unitLabel:"cup",itemIdx:3}
     ],
-    items:[["Teh tubruk (3–4 g)",200],["Gula pasir (25 g)",400],["Air matang (220 ml)",150],["Stiker label",150],["Gelas cup",250],["Es batu (isi jika ada)",0],["Sedotan / seal / plastik (isi jika ada)",0]],
-    jual:3000,kom:0,dis:0,pcs:20,jam:16,hari:30
+    items:[["Teh Poci (2 bks / 26 cup)",52],["Teh Dandang Biru (1 bks 40 gr / 26 cup)",215],["Teh Tong Tji (1 bks 80 gr / 26 cup)",308],["Gula Pasir (30 gr)",480],["Es Batu Kristal (± 3 kg / 26 cup)",173],["Kemasan Lengkap (Cup 14 oz, sealer, sedotan, plastik)",450],["Air & Gas LPG (6 L + 1x rebus / 26 cup)",154]],
+    jual:3000,kom:0,dis:0,pcs:50,jam:16,hari:30
   },
   ayam:{
     name:"Nasi Daun Jeruk Ayam Bawang Putih",
