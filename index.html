@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kalkulator Es Teh &amp; Es Kopi Gula Aren</title>
-<meta name="description" content="Kalkulator bisnis minuman untuk menghitung HPP, profit per cup, margin, harga impas, dan proyeksi bulanan Es Kopi Gula Aren serta Es Teh.">
+<title>Kalkulator Bisnis Kuliner</title>
+<meta name="description" content="Kalkulator bisnis kuliner untuk menghitung HPP, profit per cup atau porsi, margin, harga impas, dan proyeksi bulanan Es Kopi Gula Aren, Es Teh, dan Nasi Daun Jeruk Ayam Bawang Putih.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -172,39 +172,39 @@ h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:ba
 /* Sliding Segmented Tabs */
 .tabs-list{
   position:relative;
-  display:inline-grid;
-  grid-template-columns:1fr 1fr;
+  display:inline-flex;
   width:100%;
-  max-width:420px;
+  max-width:680px;
+  overflow-x:auto;
+  scrollbar-width:none;
   background:var(--muted);
   border-radius:calc(var(--radius) - 2px);
   padding:3px;
   margin-bottom:16px;
   transition:background-color .22s var(--ease);
 }
+.tabs-list::-webkit-scrollbar{display:none}
 .tab-glider{
   position:absolute;
   top:3px;
-  left:3px;
+  left:0;
   bottom:3px;
-  width:calc(50% - 3px);
+  width:0;
   border-radius:calc(var(--radius) - 4px);
   background:var(--background);
   box-shadow:0 1px 3px rgba(0,0,0,.12);
-  transition:transform .22s var(--ease), background-color .22s var(--ease);
+  transition:transform .22s var(--ease), width .22s var(--ease), background-color .22s var(--ease);
   pointer-events:none;
-}
-.tabs-list[data-active="teh"] .tab-glider{
-  transform:translateX(100%);
 }
 .tab{
   position:relative;
   z-index:1;
+  flex:1 0 auto;
   border:0;
   background:transparent;
   color:var(--muted-fg);
   font:500 .875rem "Plus Jakarta Sans",system-ui,sans-serif;
-  padding:7px 12px;
+  padding:7px 14px;
   border-radius:calc(var(--radius) - 4px);
   cursor:pointer;
   display:inline-flex;
@@ -327,6 +327,109 @@ h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:ba
   pointer-events:none;
 }
 .ig.suf i{left:auto;right:10px}
+.refs-block{
+  background:color-mix(in srgb,var(--muted) 60%,transparent);
+  border-radius:calc(var(--radius) - 2px);
+  padding:10px 12px 6px;
+  margin-bottom:10px;
+}
+.refs-head{
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--muted-fg);
+  margin:0 0 4px;
+}
+@keyframes refFlash{
+  0%{background:color-mix(in srgb,var(--pos) 16%,transparent)}
+  100%{background:transparent}
+}
+.ref-flash{animation:refFlash .38s var(--ease)}
+.addon-sep{height:1px;background:var(--border);margin:8px 0 6px;opacity:.65}
+.addon-field{
+  cursor:pointer;
+  user-select:none;
+  min-height:44px;
+  border:1px solid transparent;
+  transition:background-color .15s var(--ease), border-color .18s var(--ease);
+}
+.addon-field.active{
+  background:color-mix(in srgb,var(--pos) 8%,transparent);
+  border-color:color-mix(in srgb,var(--pos) 28%,transparent);
+}
+.addon-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  min-width:0;
+}
+.chk-wrap{
+  position:relative;
+  width:18px;
+  height:18px;
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.chk-wrap input{
+  position:absolute;
+  inset:0;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
+.chk-box{
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  border:1.5px solid var(--ring);
+  background:var(--background);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--primary-fg);
+  transition:background-color .16s var(--ease), border-color .16s var(--ease), transform .16s var(--ease);
+}
+.chk-box svg{
+  width:12px;
+  height:12px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:0;
+  transform:scale(.6);
+  transition:opacity .14s var(--ease), transform .16s var(--ease);
+}
+.chk-wrap input:checked + .chk-box{
+  background:var(--primary);
+  border-color:var(--primary);
+  transform:scale(1.04);
+}
+.chk-wrap input:checked + .chk-box svg{
+  opacity:1;
+  transform:scale(1);
+}
+.chk-wrap input:focus-visible + .chk-box{
+  outline:2px solid var(--ring);
+  outline-offset:2px;
+}
+.addon-title{font-weight:500;display:block}
+.addon-price{
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+  font-size:.875rem;
+  color:var(--muted-fg);
+  opacity:.65;
+  white-space:nowrap;
+  transition:color .16s var(--ease), opacity .16s var(--ease);
+}
+.addon-field.active .addon-price{
+  color:var(--foreground);
+  opacity:1;
+}
 
 /* Summary Lines */
 .sep{height:1px;background:var(--border);margin:8px 0;transition:background-color .22s var(--ease)}
@@ -358,6 +461,27 @@ h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:ba
 }
 
 /* Scenario Table */
+.scenario-target{
+  display:grid;
+  grid-template-columns:1.1fr 1fr 1fr 1.15fr;
+  gap:6px;
+  align-items:center;
+  background:var(--muted);
+  border-radius:calc(var(--radius) - 2px);
+  padding:9px 10px;
+  margin-bottom:10px;
+  font-size:.8125rem;
+  font-variant-numeric:tabular-nums;
+  transition:background-color .2s var(--ease);
+}
+.scenario-target > div{text-align:right;white-space:nowrap}
+.scenario-target > div:first-child{text-align:left}
+.scenario-target small{display:block;font-size:.6875rem;color:var(--muted-fg);font-weight:500;margin-bottom:1px}
+.scenario-target b{font-weight:600;color:var(--foreground)}
+@media (max-width:480px){
+  .scenario-target{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .scenario-target > div{text-align:left}
+}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
 th{color:var(--muted-fg);font-weight:500;text-align:right;padding:8px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -396,6 +520,7 @@ tr:last-child td{border-bottom:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
 <symbol id="i-pkg" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
@@ -421,7 +546,7 @@ tr:last-child td{border-bottom:0}
         <path d="M43.8 47.6L46.3 45.1L47.9 46.7L50.4 43.9" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h1>Kalkulator Minuman</h1>
+    <h1>Kalkulator Bisnis Kuliner</h1>
   </div>
   <div class="acts">
     <button class="btn btn-primary btn-download" id="download-pdf" type="button"><svg class="ico"><use href="#i-download"/></svg><span>Unduh PDF</span></button>
@@ -429,12 +554,13 @@ tr:last-child td{border-bottom:0}
     <button class="btn sq" id="theme" type="button" aria-label="Ganti tema terang atau gelap"><svg class="ico"><use href="#i-theme"/></svg></button>
   </div>
 </div>
-<p class="sub anim-in" style="--d:35ms">Hitung HPP, profit per cup, dan proyeksi bulanan.</p>
+<p class="sub anim-in" id="sub-desc" style="--d:35ms">Hitung HPP, profit per cup, dan proyeksi bulanan.</p>
 
 <div class="tabs-list anim-in" id="tabs" role="tablist" data-active="kopi" style="--d:65ms">
-  <div class="tab-glider" aria-hidden="true"></div>
+  <div class="tab-glider" id="tab-glider" aria-hidden="true"></div>
   <button class="tab on" id="t-kopi" role="tab" aria-selected="true"><svg class="ico"><use href="#i-coffee"/></svg>Es Kopi Gula Aren</button>
   <button class="tab" id="t-teh" role="tab" aria-selected="false"><svg class="ico"><use href="#i-cup"/></svg>Es Teh</button>
+  <button class="tab" id="t-ayam" role="tab" aria-selected="false"><svg class="ico"><use href="#i-food"/></svg>Nasi Daun Jeruk Ayam</button>
 </div>
 
 <div class="hero anim-in" id="hero-card" style="--d:95ms" aria-live="polite">
@@ -442,7 +568,7 @@ tr:last-child td{border-bottom:0}
   <div class="big num" id="p4"></div>
   <div class="note" id="hnote"></div>
   <div class="mini">
-    <div><small>Profit / cup</small><b class="num" id="h1"></b></div>
+    <div><small id="h1-label">Profit / cup</small><b class="num" id="h1"></b></div>
     <div><small>Profit / hari</small><b class="num" id="h2"></b></div>
     <div><small>Margin</small><b class="num" id="h3"></b></div>
   </div>
@@ -451,7 +577,7 @@ tr:last-child td{border-bottom:0}
 <div class="cols" id="cols">
   <div class="stack">
     <div class="card anim-in" style="--d:125ms">
-      <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-pkg"/></svg>Biaya per cup</h2><p class="cd">Isi harga bahan per cup dalam rupiah.</p></div>
+      <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-pkg"/></svg><span id="biaya-title">Biaya per cup</span></h2><p class="cd" id="biaya-desc">Isi harga bahan per cup dalam rupiah.</p></div>
       <div class="cc"><div id="items"></div><div class="sep"></div>
       <div class="line b"><span>Total HPP</span><span class="num" id="hpp"></span></div></div>
     </div>
@@ -467,7 +593,7 @@ tr:last-child td{border-bottom:0}
     <div class="card anim-in" style="--d:205ms">
       <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-target"/></svg>Target jualan</h2></div>
       <div class="cc">
-        <div class="field"><label for="pcs">Cup per hari</label><div class="ig suf"><i>cup</i><input id="pcs" type="number" inputmode="numeric"></div></div>
+        <div class="field"><label for="pcs" id="pcs-label">Cup per hari</label><div class="ig suf"><i id="pcs-unit">cup</i><input id="pcs" type="number" inputmode="numeric"></div></div>
         <div class="field"><label for="jam">Jam jualan per hari</label><div class="ig suf"><i>jam</i><input id="jam" type="number" inputmode="numeric"></div></div>
         <div class="field"><label for="hari">Hari jualan per bulan</label><div class="ig suf"><i>hari</i><input id="hari" type="number" inputmode="numeric"></div></div>
       </div>
@@ -476,7 +602,7 @@ tr:last-child td{border-bottom:0}
 
   <div class="stack">
     <div class="card anim-in" style="--d:145ms">
-      <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-receipt"/></svg>Rincian per cup</h2><p class="cd">Dari harga jual sampai profit bersih.</p></div>
+      <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-receipt"/></svg><span id="rincian-title">Rincian per cup</span></h2><p class="cd">Dari harga jual sampai profit bersih.</p></div>
       <div class="cc">
         <div class="line"><span>Harga jual</span><span class="num" id="r0"></span></div>
         <div class="line"><span>Diskon / promo</span><span class="num" id="r2"></span></div>
@@ -492,7 +618,7 @@ tr:last-child td{border-bottom:0}
       <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-trend"/></svg>Proyeksi</h2></div>
       <div class="cc">
         <div class="line"><span>Modal bahan / hari</span><span class="num" id="p1"></span></div>
-        <div class="line"><span>Cup per jam</span><span class="num" id="p5"></span></div>
+        <div class="line"><span id="p5-label">Cup per jam</span><span class="num" id="p5"></span></div>
         <div class="line"><span>Omzet / bulan</span><span class="num" id="p3"></span></div>
         <div class="sep"></div>
         <div class="line b"><span>Profit / hari</span><span class="pos num" id="p2"></span></div>
@@ -500,8 +626,11 @@ tr:last-child td{border-bottom:0}
     </div>
 
     <div class="card anim-in" style="--d:225ms">
-      <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-table"/></svg>Skenario cup per hari</h2></div>
-      <div class="cc tw"><table><thead><tr><th>Cup</th><th>Modal</th><th>Profit/hari</th><th>Profit/bulan</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="ch"><h2 class="ct"><svg class="ico"><use href="#i-table"/></svg><span id="skenario-title">Skenario cup per hari</span></h2></div>
+      <div class="cc">
+        <div class="scenario-target" id="scenario-target" aria-live="polite"></div>
+        <div class="tw"><table><thead><tr><th id="tb-col-unit">Cup</th><th>Modal</th><th>Profit/hari</th><th>Profit/bulan</th></tr></thead><tbody id="tb"></tbody></table></div>
+      </div>
     </div>
   </div>
 </div>
@@ -509,8 +638,32 @@ tr:last-child td{border-bottom:0}
 <script src="/vendor/jspdf.umd.min.js"></script>
 <script>
 var S={
-  kopi:{items:[["Kopi bubuk robusta (8 gr)",240],["Krimer bubuk non-dairy (10 gr)",400],["Susu bubuk full cream (5 gr)",400],["Sirup gula aren racikan (15 ml)",300],["Cup 12 oz + tutup + sedotan",300],["Es batu kristal + gas/air (±200 gr)",350]],jual:5000,kom:0,dis:0,pcs:50,jam:16,hari:30},
-  teh:{items:[["Teh tubruk (3–4 g)",200],["Gula pasir (25 g)",400],["Air matang (220 ml)",150],["Stiker label",150],["Gelas cup",250],["Es batu (isi jika ada)",0],["Sedotan / seal / plastik (isi jika ada)",0]],jual:3000,kom:0,dis:0,pcs:50,jam:16,hari:30}
+  kopi:{
+    name:"Es Kopi Gula Aren",
+    unit:"cup",
+    scenarios:[10,20,30,50,100],
+    items:[["Kopi bubuk robusta (8 gr)",240],["Krimer bubuk non-dairy (10 gr)",400],["Susu bubuk full cream (5 gr)",400],["Sirup gula aren racikan (15 ml)",300],["Cup 12 oz + tutup + sedotan",300],["Es batu kristal + gas/air (±200 gr)",350]],
+    jual:5000,kom:0,dis:0,pcs:50,jam:16,hari:30
+  },
+  teh:{
+    name:"Es Teh",
+    unit:"cup",
+    scenarios:[10,20,30,50,100],
+    items:[["Teh tubruk (3–4 g)",200],["Gula pasir (25 g)",400],["Air matang (220 ml)",150],["Stiker label",150],["Gelas cup",250],["Es batu (isi jika ada)",0],["Sedotan / seal / plastik (isi jika ada)",0]],
+    jual:3000,kom:0,dis:0,pcs:50,jam:16,hari:30
+  },
+  ayam:{
+    name:"Nasi Daun Jeruk Ayam Bawang Putih",
+    unit:"porsi",
+    scenarios:[14,28,42,56,100],
+    refs:{ayam1kg:36000,beras5kg:75000,riceSeasoning:624},
+    items:[["Daging Ayam Ras (Potong 14)",2571],["Bumbu & Tapioka Ayam",588],["Minyak Goreng Ayam",450],["Nasi Daun Jeruk (~200g/porsi)",2124],["Sambal Bawang",536],["Kemasan Lunch Box",950]],
+    hasTehAddon:true,
+    includeTeh:false,
+    baseJual:13000,
+    bundleJual:15000,
+    jual:13000,kom:0,dis:0,pcs:14,jam:16,hari:30
+  }
 };
 var D=JSON.parse(JSON.stringify(S));
 var cur="kopi",F=["jual","dis","pcs","jam","hari"];
@@ -520,6 +673,32 @@ var rafId=0;
 
 function $(id){return document.getElementById(id)}
 function rp(n){return (n<0?"-Rp":"Rp")+Math.round(Math.abs(n)).toLocaleString("id-ID")}
+function getTehHpp(){
+  var sum=0;
+  S.teh.items.forEach(function(it){sum+=it[1]});
+  return sum;
+}
+
+function positionGlider(){
+  var btn=$("t-"+cur),glider=$("tab-glider");
+  if(!btn||!glider)return;
+  glider.style.width=btn.offsetWidth+"px";
+  glider.style.transform="translateX("+btn.offsetLeft+"px)";
+}
+
+function updateUnitLabels(u){
+  var U=u.charAt(0).toUpperCase()+u.slice(1);
+  $("sub-desc").textContent="Hitung HPP, profit per "+u+", dan proyeksi bulanan.";
+  $("h1-label").textContent="Profit / "+u;
+  $("biaya-title").textContent="Biaya per "+u;
+  $("biaya-desc").textContent="Isi harga bahan per "+u+" dalam rupiah.";
+  $("pcs-label").textContent=U+" per hari";
+  $("pcs-unit").textContent=u;
+  $("rincian-title").textContent="Rincian per "+u;
+  $("p5-label").textContent=U+" per jam";
+  $("skenario-title").textContent="Skenario "+u+" per hari";
+  $("tb-col-unit").textContent=U;
+}
 
 function animateNumbers(targets,pulseHero){
   if(rafId){cancelAnimationFrame(rafId);rafId=0;}
@@ -567,8 +746,50 @@ function triggerSwitchAnimation(){
   cols.classList.add("panel-switch");
 }
 
+function flashRow(inputId){
+  if(reduceMotion)return;
+  var el=$(inputId);
+  var row=el && el.closest ? el.closest(".field") : null;
+  if(!row)return;
+  row.classList.remove("ref-flash");
+  void row.offsetWidth;
+  row.classList.add("ref-flash");
+}
+
 function render(animate){
   var s=S[cur],box=$("items");box.innerHTML="";
+  if(s.refs){
+    var ayamPerPorsi=Math.round(s.refs.ayam1kg/14);
+    var berasPerPorsi=Math.round(s.refs.beras5kg/50)+s.refs.riceSeasoning;
+    var refWrap=document.createElement("div");
+    refWrap.className="refs-block";
+    refWrap.innerHTML=
+      '<div class="refs-head">Acuan harga bahan baku</div>'
+      +'<div class="field"><label for="ref-ayam">Ayam ras (1 kg)<small class="num" id="ref-ayam-note">÷ 14 potong = '+rp(ayamPerPorsi)+'/porsi</small></label><div class="ig"><i>Rp</i><input id="ref-ayam" type="number" inputmode="numeric" value="'+s.refs.ayam1kg+'"></div></div>'
+      +'<div class="field"><label for="ref-beras">Beras (5 kg)<small class="num" id="ref-beras-note">÷ 50 porsi + bumbu '+rp(s.refs.riceSeasoning)+' = '+rp(berasPerPorsi)+'/porsi</small></label><div class="ig"><i>Rp</i><input id="ref-beras" type="number" inputmode="numeric" value="'+s.refs.beras5kg+'"></div></div>';
+    box.appendChild(refWrap);
+
+    refWrap.querySelector("#ref-ayam").addEventListener("input",function(e){
+      s.refs.ayam1kg=+e.target.value||0;
+      var val=Math.round(s.refs.ayam1kg/14);
+      s.items[0][1]=val;
+      var target=$("i0");
+      if(target)target.value=val;
+      $("ref-ayam-note").textContent="÷ 14 potong = "+rp(val)+"/porsi";
+      flashRow("i0");
+      calc(false);
+    });
+    refWrap.querySelector("#ref-beras").addEventListener("input",function(e){
+      s.refs.beras5kg=+e.target.value||0;
+      var val=Math.round(s.refs.beras5kg/50)+s.refs.riceSeasoning;
+      s.items[3][1]=val;
+      var target=$("i3");
+      if(target)target.value=val;
+      $("ref-beras-note").textContent="÷ 50 porsi + bumbu "+rp(s.refs.riceSeasoning)+" = "+rp(val)+"/porsi";
+      flashRow("i3");
+      calc(false);
+    });
+  }
   s.items.forEach(function(it,i){
     var d=document.createElement("div");
     d.className="field";
@@ -576,19 +797,66 @@ function render(animate){
     box.appendChild(d);
     d.querySelector("input").addEventListener("input",function(e){s.items[i][1]=+e.target.value||0;calc(false)});
   });
+  if(s.hasTehAddon){
+    var sep=document.createElement("div");
+    sep.className="addon-sep";
+    box.appendChild(sep);
+
+    var tehCost=getTehHpp();
+    var addon=document.createElement("label");
+    addon.className="field addon-field"+(s.includeTeh?" active":"");
+    addon.setAttribute("for","opt-teh");
+    addon.innerHTML=
+      '<span class="addon-left">'
+      +'<span class="chk-wrap"><input id="opt-teh" type="checkbox"'+(s.includeTeh?" checked":"")+'><span class="chk-box" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></span>'
+      +'<span><span class="addon-title">Tambah Es Teh (Paket)</span><small>HPP otomatis dari total HPP tab Es Teh</small></span>'
+      +'</span>'
+      +'<span class="addon-price" id="opt-teh-price">'+(s.includeTeh?"+":"")+rp(tehCost)+'</span>';
+    box.appendChild(addon);
+
+    addon.querySelector("#opt-teh").addEventListener("change",function(e){
+      var checked=e.target.checked;
+      if(checked){
+        s.baseJual=s.jual;
+        s.includeTeh=true;
+        s.jual=s.bundleJual;
+      }else{
+        s.bundleJual=s.jual;
+        s.includeTeh=false;
+        s.jual=s.baseJual;
+      }
+      $("jual").value=s.jual;
+      addon.classList.toggle("active",checked);
+      $("opt-teh-price").textContent=(checked?"+":"")+rp(getTehHpp());
+      calc(true);
+    });
+  }
   F.forEach(function(f){$(f).value=s[f]});
   $("tabs").setAttribute("data-active",cur);
-  $("t-kopi").className="tab"+(cur=="kopi"?" on":"");
-  $("t-teh").className="tab"+(cur=="teh"?" on":"");
-  $("t-kopi").setAttribute("aria-selected",cur=="kopi"?"true":"false");
-  $("t-teh").setAttribute("aria-selected",cur=="teh"?"true":"false");
+  ["kopi","teh","ayam"].forEach(function(id){
+    var el=$("t-"+id),on=(cur===id);
+    el.className="tab"+(on?" on":"");
+    el.setAttribute("aria-selected",on?"true":"false");
+  });
+  updateUnitLabels(s.unit);
+  positionGlider();
+  var activeBtn=$("t-"+cur);
+  if(activeBtn && activeBtn.scrollIntoView){
+    activeBtn.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest",inline:"nearest"});
+  }
   if(animate)triggerSwitchAnimation();
   calc(animate);
 }
 
 function calc(pulseHero){
   var s=S[cur],h=0;s.items.forEach(function(it){h+=it[1]});
-  var j=s.jual,k=s.kom/100,d=s.dis/100,pot=j*(k+d),pr=j-pot-h,p=s.pcs,hr=s.hari;
+  if(s.hasTehAddon){
+    var tehCost=getTehHpp();
+    var priceEl=$("opt-teh-price");
+    if(priceEl){priceEl.textContent=(s.includeTeh?"+":"")+rp(tehCost);}
+    if(s.includeTeh){h+=tehCost;}
+  }
+  var j=s.jual,k=s.kom/100,d=s.dis/100,pot=j*(k+d),pr=j-pot-h,p=s.pcs,hr=s.hari,u=s.unit;
   var mg=j?(pr/j*100):0;
 
   $("hpp").textContent=rp(h);
@@ -615,21 +883,37 @@ function calc(pulseHero){
   $("p3").textContent=rp(j*p*hr);
 
   $("p4").classList.toggle("neg-val",pr*p*hr<0);
-  $("hnote").textContent=p+" cup/hari × "+hr+" hari";
+  $("hnote").textContent=p+" "+u+"/hari × "+hr+" hari";
 
   animateNumbers({p4:pr*p*hr,h1:pr,h2:pr*p,h3:mg},!!pulseHero);
 
+  var toneCls=pr<0?"neg":"pos";
+  $("scenario-target").innerHTML=
+    '<div><small>Target jualan</small><b>'+p+' '+u+'</b></div>'
+    +'<div><small>Modal</small><b>'+rp(h*p)+'</b></div>'
+    +'<div><small>Profit/hari</small><b class="'+toneCls+'">'+rp(pr*p)+'</b></div>'
+    +'<div><small>Profit/bulan</small><b class="'+toneCls+'">'+rp(pr*p*hr)+'</b></div>';
+
   var rows="";
-  [10,20,30,50,100].forEach(function(n){
+  s.scenarios.forEach(function(n){
     var cls=(n===p)?' class="active-row"':"";
-    rows+="<tr"+cls+"><td>"+n+" cup</td><td>"+rp(h*n)+"</td><td>"+rp(pr*n)+"</td><td>"+rp(pr*n*hr)+"</td></tr>";
+    rows+="<tr"+cls+"><td>"+n+" "+u+"</td><td>"+rp(h*n)+"</td><td>"+rp(pr*n)+"</td><td>"+rp(pr*n*hr)+"</td></tr>";
   });
   $("tb").innerHTML=rows;
 }
 
-F.forEach(function(f){$(f).addEventListener("input",function(e){S[cur][f]=+e.target.value||0;calc(false)})});
+F.forEach(function(f){$(f).addEventListener("input",function(e){
+  var val=+e.target.value||0;
+  S[cur][f]=val;
+  if(f==="jual" && S[cur].hasTehAddon){
+    if(S[cur].includeTeh){S[cur].bundleJual=val;}
+    else{S[cur].baseJual=val;}
+  }
+  calc(false);
+})});
 $("t-kopi").onclick=function(){if(cur!=="kopi"){cur="kopi";render(true)}};
 $("t-teh").onclick=function(){if(cur!=="teh"){cur="teh";render(true)}};
+$("t-ayam").onclick=function(){if(cur!=="ayam"){cur="ayam";render(true)}};
 $("reset").onclick=function(){
   var btn=$("reset");
   btn.classList.remove("spinning");
@@ -655,7 +939,11 @@ function generatePdfReport(){
   var jsPDF=window.jspdf.jsPDF;
   var doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
   var s=S[cur];
-  var h=0;s.items.forEach(function(it){h+=it[1]});
+  var pdfItems=s.items.slice();
+  if(s.hasTehAddon && s.includeTeh){
+    pdfItems.push(["Tambahan Es Teh (HPP Es Teh)",getTehHpp()]);
+  }
+  var h=0;pdfItems.forEach(function(it){h+=it[1]});
   var j=s.jual,k=s.kom/100,d=s.dis/100,pot=j*(k+d),pr=j-pot-h,p=s.pcs,hr=s.hari;
   var mg=j?(pr/j*100):0;
   var impas=(k+d<1)?rp(h/(1-k-d)):"-";
@@ -664,7 +952,8 @@ function generatePdfReport(){
   var omzetBulan=j*p*hr;
   var modalHari=h*p;
   var profitHari=pr*p;
-  var productName=cur==="kopi"?"Es Kopi Gula Aren":"Es Teh";
+  var u=s.unit,U=u.charAt(0).toUpperCase()+u.slice(1);
+  var productName=s.name+((s.hasTehAddon && s.includeTeh)?" + Es Teh":"");
   var now=new Date();
   var dateStr=now.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   var fileDate=now.toISOString().slice(0,10);
@@ -708,7 +997,7 @@ function generatePdfReport(){
   doc.setTextColor(161,161,170);
   doc.setFont("helvetica","normal");
   doc.setFontSize(8.5);
-  doc.text(pdfText("Target: "+p+" cup/hari x "+hr+" hari jualan"),m+6,y+20.5);
+  doc.text(pdfText("Target: "+p+" "+u+"/hari x "+hr+" hari jualan"),m+6,y+20.5);
 
   doc.setDrawColor(63,63,70);
   doc.setLineWidth(0.25);
@@ -716,7 +1005,7 @@ function generatePdfReport(){
 
   var miniW=(w-12)/3;
   var minis=[
-    ["Profit / cup",rp(pr)],
+    ["Profit / "+u,rp(pr)],
     ["Profit / hari",rp(profitHari)],
     ["Margin",(pr<0?"Rugi ":"")+mg.toFixed(1)+"%"]
   ];
@@ -745,17 +1034,17 @@ function generatePdfReport(){
     doc.line(x+5,cy+9,x+cw-5,cy+9);
   }
 
-  // Section 1: Biaya per cup (HPP)
+  // Section 1: Biaya per unit (HPP)
   var rowH=5.8;
-  var hppCardH=22+s.items.length*rowH;
+  var hppCardH=(s.refs?27.5:22)+pdfItems.length*rowH;
   doc.setFillColor(255,255,255);
   doc.setDrawColor(228,228,231);
   doc.setLineWidth(0.3);
   doc.roundedRect(m,y,w,hppCardH,2.5,2.5,"FD");
-  drawCardHeader(m,y,w,"Biaya Bahan per Cup (HPP)");
+  drawCardHeader(m,y,w,"Biaya Bahan per "+U+" (HPP)");
 
   var iy=y+13.5;
-  s.items.forEach(function(it,idx){
+  pdfItems.forEach(function(it,idx){
     if(idx%2===1){
       doc.setFillColor(250,250,250);
       doc.rect(m+2,iy-4,w-4,rowH,"F");
@@ -776,22 +1065,29 @@ function generatePdfReport(){
   doc.text("Total HPP",m+5,iy+2);
   doc.text(rp(h),m+w-5,iy+2,{align:"right"});
 
+  if(s.refs){
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(7.8);
+    doc.setTextColor(113,113,122);
+    doc.text(pdfText("Acuan pasar: Ayam ras 1 kg "+rp(s.refs.ayam1kg)+" | Beras 5 kg "+rp(s.refs.beras5kg)),m+5,iy+7);
+  }
+
   y+=hppCardH+6;
 
-  // Section 2: 2-Column Rincian per Cup & Proyeksi + Target
+  // Section 2: 2-Column Rincian per unit & Proyeksi + Target
   var colGap=6,colW=(w-colGap)/2;
   var rincianRows=[
     ["Harga jual",rp(j)],
     ["Diskon / promo ("+s.dis+"%)","-"+rp(pot)],
     ["Total HPP","-"+rp(h)],
     ["sep"],
-    ["Profit bersih / cup",rp(pr),pr<0?"neg":"pos"],
+    ["Profit bersih / "+u,rp(pr),pr<0?"neg":"pos"],
     ["Margin",(pr<0?"Rugi ":"")+mg.toFixed(1)+"%",pr<0?"neg":"pos"],
     ["Harga jual minimal (impas)",impas]
   ];
   var proyRows=[
-    ["Target jualan",p+" cup/hari ("+hr+" hari)"],
-    ["Jam jualan / rata-rata",s.jam+" jam ("+cupJam+" cup/jam)"],
+    ["Target jualan",p+" "+u+"/hari ("+hr+" hari)"],
+    ["Jam jualan / rata-rata",s.jam+" jam ("+cupJam+" "+u+"/jam)"],
     ["Modal bahan / hari",rp(modalHari)],
     ["sep"],
     ["Omzet / bulan",rp(omzetBulan)],
@@ -803,7 +1099,7 @@ function generatePdfReport(){
   doc.setDrawColor(228,228,231);
   doc.roundedRect(m,y,colW,card2H,2.5,2.5,"FD");
   doc.roundedRect(m+colW+colGap,y,colW,card2H,2.5,2.5,"FD");
-  drawCardHeader(m,y,colW,"Rincian per Cup");
+  drawCardHeader(m,y,colW,"Rincian per "+U);
   drawCardHeader(m+colW+colGap,y,colW,"Target & Proyeksi");
 
   function drawKeyValList(x,startY,cw,list){
@@ -833,20 +1129,32 @@ function generatePdfReport(){
 
   y+=card2H+6;
 
-  // Section 3: Skenario cup per hari
-  var scenarios=[10,20,30,50,100];
-  var tblH=18+scenarios.length*6.2;
+  // Section 3: Skenario per hari
+  var scenarios=s.scenarios;
+  var tblH=26.5+scenarios.length*6.2;
   doc.setFillColor(255,255,255);
   doc.setDrawColor(228,228,231);
   doc.roundedRect(m,y,w,tblH,2.5,2.5,"FD");
-  drawCardHeader(m,y,w,"Skenario Cup per Hari");
+  drawCardHeader(m,y,w,"Skenario "+U+" per Hari");
 
-  var ty=y+13.5;
   var c1=m+5,c2=m+68,c3=m+120,c4=m+w-5;
+  var sy=y+11.5;
+  doc.setFillColor(244,244,245);
+  doc.roundedRect(m+3,sy,w-6,7,1.5,1.5,"F");
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(8.4);
+  doc.setTextColor(9,9,11);
+  doc.text("Target: "+p+" "+u,c1,sy+4.7);
+  doc.text(rp(h*p),c2,sy+4.7,{align:"right"});
+  doc.setTextColor(pr<0?220:5,pr<0?38:150,pr<0?38:105);
+  doc.text(rp(pr*p),c3,sy+4.7,{align:"right"});
+  doc.text(rp(pr*p*hr),c4,sy+4.7,{align:"right"});
+
+  var ty=y+22.5;
   doc.setFont("helvetica","bold");
   doc.setFontSize(8.2);
   doc.setTextColor(113,113,122);
-  doc.text("Cup / Hari",c1,ty);
+  doc.text(U+" / Hari",c1,ty);
   doc.text("Modal / Hari",c2,ty,{align:"right"});
   doc.text("Profit / Hari",c3,ty,{align:"right"});
   doc.text("Profit / Bulan",c4,ty,{align:"right"});
@@ -864,7 +1172,7 @@ function generatePdfReport(){
     doc.setFont("helvetica",isTarget?"bold":"normal");
     doc.setFontSize(8.6);
     doc.setTextColor(9,9,11);
-    doc.text(n+" cup"+(isTarget?" (Target)":""),c1,ty);
+    doc.text(n+" "+u+(isTarget?" (Target)":""),c1,ty);
     doc.text(rp(h*n),c2,ty,{align:"right"});
     doc.setTextColor(pr<0?220:5,pr<0?38:150,pr<0?38:105);
     doc.text(rp(pr*n),c3,ty,{align:"right"});
@@ -876,7 +1184,7 @@ function generatePdfReport(){
   doc.setFont("helvetica","normal");
   doc.setFontSize(8);
   doc.setTextColor(161,161,170);
-  doc.text("Kalkulator Minuman - Ringkasan Kalkulasi HPP & Proyeksi Profit Bulanan",m,285);
+  doc.text("Kalkulator Bisnis Kuliner - Ringkasan Kalkulasi HPP & Proyeksi Profit Bulanan",m,285);
   doc.text("Halaman 1/1",m+w,285,{align:"right"});
 
   doc.save("laporan-profit-"+cur+"-"+fileDate+".pdf");
@@ -897,6 +1205,10 @@ $("download-pdf").onclick=function(){
   },1500);
 };
 
+window.addEventListener("resize",positionGlider);
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(positionGlider);
+}
 render(false);
 </script>
 </body>
