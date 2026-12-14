@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalkulator Bisnis Kuliner</title>
-<meta name="description" content="Kalkulator bisnis kuliner untuk menghitung HPP, profit per cup atau porsi, margin, harga impas, dan proyeksi bulanan Es Kopi Gula Aren, Es Teh, dan Nasi Daun Jeruk Ayam Bawang Putih.">
+<meta name="description" content="Kalkulator bisnis kuliner untuk menghitung HPP, profit per cup atau porsi, margin, harga impas, dan proyeksi bulanan Es Kopi Gula Aren, Es Teh, Nasi Daun Jeruk Ayam, dan Nasi Daun Jeruk Telur Dadar.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -174,7 +174,7 @@ h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:ba
   position:relative;
   display:inline-flex;
   width:100%;
-  max-width:680px;
+  max-width:100%;
   overflow-x:auto;
   scrollbar-width:none;
   background:var(--muted);
@@ -561,6 +561,7 @@ tr:last-child td{border-bottom:0}
   <button class="tab on" id="t-kopi" role="tab" aria-selected="true"><svg class="ico"><use href="#i-coffee"/></svg>Es Kopi Gula Aren</button>
   <button class="tab" id="t-teh" role="tab" aria-selected="false"><svg class="ico"><use href="#i-cup"/></svg>Es Teh</button>
   <button class="tab" id="t-ayam" role="tab" aria-selected="false"><svg class="ico"><use href="#i-food"/></svg>Nasi Daun Jeruk Ayam</button>
+  <button class="tab" id="t-telur" role="tab" aria-selected="false"><svg class="ico"><use href="#i-food"/></svg>Nasi Daun Jeruk Telur</button>
 </div>
 
 <div class="hero anim-in" id="hero-card" style="--d:95ms" aria-live="polite">
@@ -656,13 +657,25 @@ var S={
     name:"Nasi Daun Jeruk Ayam Bawang Putih",
     unit:"porsi",
     scenarios:[14,28,42,56,100],
-    refs:{ayam1kg:36000,beras5kg:75000,riceSeasoning:624},
-    items:[["Daging Ayam Ras (Potong 14)",2571],["Bumbu & Tapioka Ayam",588],["Minyak Goreng Ayam",450],["Nasi Daun Jeruk (~200g/porsi)",2124],["Sambal Bawang",536],["Kemasan Lunch Box",950]],
+    refs:{primary:{label:"Ayam ras (1 kg)",val:36000,div:14,unit:"potong",itemIdx:0},rice:{label:"Beras (5 kg)",val:75000,div:50,seasoning:624,itemIdx:3}},
+    items:[["Daging Ayam Ras (Potong 14)",2571],["Bumbu & Tapioka Ayam",588],["Minyak Goreng Ayam",450],["Nasi Daun Jeruk (~200g/porsi)",2124],["Sambal Bawang",536],["Kemasan Lunch Box",500]],
     hasTehAddon:true,
     includeTeh:false,
-    baseJual:13000,
+    baseJual:15000,
+    bundleJual:18000,
+    jual:15000,kom:0,dis:0,pcs:14,jam:16,hari:30
+  },
+  telur:{
+    name:"Nasi Daun Jeruk Telur Dadar",
+    unit:"porsi",
+    scenarios:[10,20,30,50,100],
+    refs:{primary:{label:"Telur (1 kg)",val:25000,div:16,unit:"butir",itemIdx:0},rice:{label:"Beras (5 kg)",val:75000,div:50,seasoning:624,itemIdx:2}},
+    items:[["Telur (1 butir @ 1 kg = 16 butir)",1563],["Bumbu & Minyak Dadar",650],["Nasi Daun Jeruk (~200g/porsi)",2124],["Sambal Bawang",536],["Kemasan Lunch Box",500]],
+    hasTehAddon:true,
+    includeTeh:false,
+    baseJual:12000,
     bundleJual:15000,
-    jual:13000,kom:0,dis:0,pcs:14,jam:16,hari:30
+    jual:12000,kom:0,dis:0,pcs:20,jam:16,hari:30
   }
 };
 var D=JSON.parse(JSON.stringify(S));
@@ -759,34 +772,35 @@ function flashRow(inputId){
 function render(animate){
   var s=S[cur],box=$("items");box.innerHTML="";
   if(s.refs){
-    var ayamPerPorsi=Math.round(s.refs.ayam1kg/14);
-    var berasPerPorsi=Math.round(s.refs.beras5kg/50)+s.refs.riceSeasoning;
+    var pRef=s.refs.primary,rRef=s.refs.rice;
+    var pPerPorsi=Math.round(pRef.val/pRef.div);
+    var rPerPorsi=Math.round(rRef.val/rRef.div)+rRef.seasoning;
     var refWrap=document.createElement("div");
     refWrap.className="refs-block";
     refWrap.innerHTML=
       '<div class="refs-head">Acuan harga bahan baku</div>'
-      +'<div class="field"><label for="ref-ayam">Ayam ras (1 kg)<small class="num" id="ref-ayam-note">÷ 14 potong = '+rp(ayamPerPorsi)+'/porsi</small></label><div class="ig"><i>Rp</i><input id="ref-ayam" type="number" inputmode="numeric" value="'+s.refs.ayam1kg+'"></div></div>'
-      +'<div class="field"><label for="ref-beras">Beras (5 kg)<small class="num" id="ref-beras-note">÷ 50 porsi + bumbu '+rp(s.refs.riceSeasoning)+' = '+rp(berasPerPorsi)+'/porsi</small></label><div class="ig"><i>Rp</i><input id="ref-beras" type="number" inputmode="numeric" value="'+s.refs.beras5kg+'"></div></div>';
+      +'<div class="field"><label for="ref-primary">'+pRef.label+'<small class="num" id="ref-primary-note">÷ '+pRef.div+' '+pRef.unit+' = '+rp(pPerPorsi)+'/porsi</small></label><div class="ig"><i>Rp</i><input id="ref-primary" type="number" inputmode="numeric" value="'+pRef.val+'"></div></div>'
+      +'<div class="field"><label for="ref-rice">'+rRef.label+'<small class="num" id="ref-rice-note">÷ '+rRef.div+' porsi + bumbu '+rp(rRef.seasoning)+' = '+rp(rPerPorsi)+'/porsi</small></label><div class="ig"><i>Rp</i><input id="ref-rice" type="number" inputmode="numeric" value="'+rRef.val+'"></div></div>';
     box.appendChild(refWrap);
 
-    refWrap.querySelector("#ref-ayam").addEventListener("input",function(e){
-      s.refs.ayam1kg=+e.target.value||0;
-      var val=Math.round(s.refs.ayam1kg/14);
-      s.items[0][1]=val;
-      var target=$("i0");
+    refWrap.querySelector("#ref-primary").addEventListener("input",function(e){
+      pRef.val=+e.target.value||0;
+      var val=Math.round(pRef.val/pRef.div);
+      s.items[pRef.itemIdx][1]=val;
+      var target=$("i"+pRef.itemIdx);
       if(target)target.value=val;
-      $("ref-ayam-note").textContent="÷ 14 potong = "+rp(val)+"/porsi";
-      flashRow("i0");
+      $("ref-primary-note").textContent="÷ "+pRef.div+" "+pRef.unit+" = "+rp(val)+"/porsi";
+      flashRow("i"+pRef.itemIdx);
       calc(false);
     });
-    refWrap.querySelector("#ref-beras").addEventListener("input",function(e){
-      s.refs.beras5kg=+e.target.value||0;
-      var val=Math.round(s.refs.beras5kg/50)+s.refs.riceSeasoning;
-      s.items[3][1]=val;
-      var target=$("i3");
+    refWrap.querySelector("#ref-rice").addEventListener("input",function(e){
+      rRef.val=+e.target.value||0;
+      var val=Math.round(rRef.val/rRef.div)+rRef.seasoning;
+      s.items[rRef.itemIdx][1]=val;
+      var target=$("i"+rRef.itemIdx);
       if(target)target.value=val;
-      $("ref-beras-note").textContent="÷ 50 porsi + bumbu "+rp(s.refs.riceSeasoning)+" = "+rp(val)+"/porsi";
-      flashRow("i3");
+      $("ref-rice-note").textContent="÷ "+rRef.div+" porsi + bumbu "+rp(rRef.seasoning)+" = "+rp(val)+"/porsi";
+      flashRow("i"+rRef.itemIdx);
       calc(false);
     });
   }
@@ -833,7 +847,7 @@ function render(animate){
   }
   F.forEach(function(f){$(f).value=s[f]});
   $("tabs").setAttribute("data-active",cur);
-  ["kopi","teh","ayam"].forEach(function(id){
+  ["kopi","teh","ayam","telur"].forEach(function(id){
     var el=$("t-"+id),on=(cur===id);
     el.className="tab"+(on?" on":"");
     el.setAttribute("aria-selected",on?"true":"false");
@@ -914,6 +928,7 @@ F.forEach(function(f){$(f).addEventListener("input",function(e){
 $("t-kopi").onclick=function(){if(cur!=="kopi"){cur="kopi";render(true)}};
 $("t-teh").onclick=function(){if(cur!=="teh"){cur="teh";render(true)}};
 $("t-ayam").onclick=function(){if(cur!=="ayam"){cur="ayam";render(true)}};
+$("t-telur").onclick=function(){if(cur!=="telur"){cur="telur";render(true)}};
 $("reset").onclick=function(){
   var btn=$("reset");
   btn.classList.remove("spinning");
@@ -1069,7 +1084,7 @@ function generatePdfReport(){
     doc.setFont("helvetica","normal");
     doc.setFontSize(7.8);
     doc.setTextColor(113,113,122);
-    doc.text(pdfText("Acuan pasar: Ayam ras 1 kg "+rp(s.refs.ayam1kg)+" | Beras 5 kg "+rp(s.refs.beras5kg)),m+5,iy+7);
+    doc.text(pdfText("Acuan pasar: "+s.refs.primary.label+" "+rp(s.refs.primary.val)+" | "+s.refs.rice.label+" "+rp(s.refs.rice.val)),m+5,iy+7);
   }
 
   y+=hppCardH+6;
